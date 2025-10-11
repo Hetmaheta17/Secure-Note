@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card p-4">
+    <h3 class="text-center mb-4">{% if note %}Edit Note{% else %}Create New Note{% endif %}</h3>
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="title" class="form-label">Title</label>
+            <!-- FIX: Use an if/elif block to safely access variables -->
+            <input type="text" class="form-control" id="title" name="title" 
+                   value="{% if note %}{{ note.title }}{% elif title %}{{ title }}{% endif %}" required>
+        </div>
+        <div class="mb-3">
+            <label for="content" class="form-label">Content</label>
+            <!-- FIX: Use an if/elif block here as well -->
+            <textarea class="form-control" id="content" name="content" rows="10" required>{% if note %}{{ note.content }}{% elif content %}{{ content }}{% endif %}</textarea>
+        </div>
+        <div class="d-flex justify-content-end">
+            <a href="{% url 'notes_list' %}" class="btn btn-secondary me-2">Cancel</a>
+            <button type="submit" class="btn btn-dark">{% if note %}Save Changes{% else %}Create Note{% endif %}</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card p-5 text-center bg-light">
+    <h2>Welcome, {{ user.username }}! 👋</h2>
+    <p>This is your secure home page.</p>
+    <div class="d-grid gap-2 col-6 mx-auto mt-3">
+         <a href="{% url 'notes_list' %}" class="btn btn-primary btn-lg">Go to My Private Notes</a>
+    </div>
+</div>
+{% endblock %}
