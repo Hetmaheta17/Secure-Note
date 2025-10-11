@@ -26,8 +26,13 @@ SECRET_KEY = 'django-insecure-5#8#-vf9)-46c_mwh(d$b1+(dw6ln3j8y1$jj^f759&_3xk!xr
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
-
+ALLOWED_HOSTS = [
+    'secure-note-mw05.onrender.com',
+]
+# You can keep the automatic detection as a fallback
+RENDER_EXTERNAL_HOSTNAME = os.environ.get('RENDER_EXTERNAL_HOSTNAME')
+if RENDER_EXTERNAL_HOSTNAME:
+    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
 
 # Application definition
 
