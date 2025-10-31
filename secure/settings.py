@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'auth_app',
+    'tinymce',
 ]
 
 MIDDLEWARE = [
@@ -53,10 +54,28 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = 'secure.urls'
 
+# TEMPLATES = [
+#     {
+#         'BACKEND': 'django.template.backends.django.DjangoTemplates',
+#         'DIRS': [os.path.join(BASE_DIR, 'templates')],
+#         'APP_DIRS': True,
+#         'OPTIONS': {
+#             'context_processors': [
+#                 'django.template.context_processors.debug',
+#                 'django.template.context_processors.request',
+#                 'django.contrib.auth.context_processors.auth',
+#                 'django.contrib.messages.context_processors.messages',
+#             ],
+#         },
+#     },
+# ]
+
+
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [os.path.join(BASE_DIR, 'templates')],
+        # This line is the key. It builds the correct path on any server.
+        'DIRS': [BASE_DIR / 'Templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -68,6 +87,9 @@ TEMPLATES = [
         },
     },
 ]
+
+# ...
+
 
 WSGI_APPLICATION = 'secure.wsgi.application'
 
@@ -143,7 +165,7 @@ LOGIN_URL = 'signin'
 
 
 # Set to True in production to only send cookies over HTTPS
-SESSION_COOKIE_SECURE = True # Change to True when you deploy with HTTPS
+SESSION_COOKIE_SECURE = False # Change to True when you deploy with HTTPS
 
 # Prevents client-side JavaScript from accessing the session cookie
 SESSION_COOKIE_HTTPONLY = True
@@ -156,3 +178,16 @@ SESSION_EXPIRE_AT_BROWSER_CLOSE = True
 
 # Optional: Set a specific session timeout in seconds (e.g., 30 minutes)
 SESSION_COOKIE_AGE = 1800 # 30 minutes * 60 seconds
+
+
+# Add this at the bottom of the file
+TINYMCE_DEFAULT_CONFIG = {
+    "height": "500px",
+    "menubar": False,
+    "plugins": "advlist,autolink,lists,link,image,charmap,preview,anchor,"
+    "searchreplace,visualblocks,code,fullscreen,insertdatetime,media,table,help,wordcount",
+    "toolbar": "undo redo | bold italic forecolor | alignleft aligncenter "
+    "alignright alignjustify | bullist numlist outdent indent | "
+    "removeformat | help",
+    "content_style": "body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 16px; }"
+}

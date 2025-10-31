@@ -1,10 +1,60 @@
 {% extends 'base.html' %}
 {% block content %}
-<div class="card p-5 text-center bg-light">
-    <h2>Welcome, {{ user.username }}! 👋</h2>
-    <p>This is your secure home page.</p>
-    <div class="d-grid gap-2 col-6 mx-auto mt-3">
-         <a href="{% url 'notes_list' %}" class="btn btn-primary btn-lg">Go to My Private Notes</a>
+<div class="p-5 mb-4 bg-light rounded-3">
+    <div class="container-fluid py-5">
+        <h1 class="display-5 fw-bold">My Notes Dashboard</h1>
+        <p class="col-md-8 fs-4">You currently have {{ note_count }} note(s). Create, search, and manage your thoughts securely.</p>
+        <a href="{% url 'note_create' %}" class="btn btn-primary btn-lg"><i class="fas fa-plus"></i> Create New Note</a>
     </div>
+</div>
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="get" action="{% url 'notes_list' %}">
+            <div class="input-group">
+                <input type="text" name="q" class="form-control" placeholder="Search notes by keyword..." value="{{ request.GET.q }}">
+                <button class="btn btn-outline-secondary" type="submit"><i class="fas fa-search"></i> Search</button>
+            </div>
+        </form>
+        {% if user_tags %}
+        <div class="mt-3">
+            <strong>Filter by Tag:</strong>
+            <a href="{% url 'notes_list' %}" class="btn btn-sm btn-secondary">All</a>
+            {% for tag in user_tags %}
+                <a href="?tag={{ tag.name }}" class="btn btn-sm btn-outline-primary">{{ tag.name }}</a>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</div>
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+{% for note in notes %}
+    <div class="col">
+        <div class="card h-100 note-card">
+            <div class="card-body">
+                <h5 class="card-title">{{ note.title }}</h5>
+                <p class="card-text">{{ note.content|striptags|truncatewords:20 }}</p>
+                <div>
+                    {% for tag in note.tags.all %}
+                        <span class="badge bg-info text-dark">{{ tag.name }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="card-footer bg-transparent border-top-0">
+                <small class="text-muted">Last updated: {{ note.updated_at|timesince }} ago</small>
+                <div class="float-end">
+                    <a href="{% url 'note_update' note.id %}" class="btn btn-sm btn-outline-primary"><i class="fas fa-pencil-alt"></i></a>
+                    <a href="{% url 'note_delete' note.id %}" class="btn btn-sm btn-outline-danger"><i class="fas fa-trash-alt"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% empty %}
+    <div class="col-12">
+        <div class="text-center p-5 bg-light rounded">
+            <h4>No notes found.</h4>
+            <p>Your created notes will appear here.</p>
+        </div>
+    </div>
+{% endfor %}
 </div>
 {% endblock %}

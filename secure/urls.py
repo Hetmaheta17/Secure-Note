@@ -20,5 +20,6 @@ from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include('auth_app.urls')), # Include your app's URLs
+    path('tinymce/', include('tinymce.urls')), # Add this
+    path('', include('auth_app.urls')),
 ]
